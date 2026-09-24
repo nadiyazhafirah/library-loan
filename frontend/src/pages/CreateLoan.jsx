@@ -90,42 +90,78 @@ const CreateLoan = () => {
 
           {/* Jenis Kelamin */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="jeniskelamin" className="text-sm font-semibold text-slate-700">
-              Jenis Kelamin
+            <label htmlFor="judul-buku" className="text-sm font-semibold text-slate-700">
+              Judul Buku
             </label>
-            <select
-              name="jeniskelamin"
-              id="jeniskelamin"
+            <input
+              name="judul-buku"
+              id="judul-buku"
               className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800"
-              value={form.jeniskelamin}
+              value={form.judul_buku}
               onChange={handleChange}
               required
-            >
-              <option value="">-- Pilih Jenis Kelamin --</option>
-              <option value="Laki-laki">Laki-laki</option>
-              <option value="Perempuan">Perempuan</option>
-            </select>
+            />
           </div>
 
           {/* Pendidikan */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="pendidikan" className="text-sm font-semibold text-slate-700">
-              Pendidikan
+            <label htmlFor="kategori" className="text-sm font-semibold text-slate-700">
+              Kategori
+            </label>
+            <input
+              name="kategori"
+              id="kategori"
+              className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800"
+              value={form.kategori}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          {/* Pendidikan */}
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="tanggal-pinjam" className="text-sm font-semibold text-slate-700">
+              Tanggal Pinjam
+            </label>
+            <input
+              name="tanggal_pinjam"
+              id="tanggal_pinjam"
+              className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800"
+              value={form.tanggal_pinjam}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          {/* Pendidikan */}
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="tanggal_kembali" className="text-sm font-semibold text-slate-700">
+              Tanggal Kembali
+            </label>
+            <input
+              name="tanggal_kembali"
+              id="tanggal_kembali"
+              className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800"
+              value={form.tanggal_kembali}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          {/* Pendidikan */}
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="status" className="text-sm font-semibold text-slate-700">
+              Status
             </label>
             <select
-              name="pendidikan"
-              id="pendidikan"
+              name="status"
+              id="status"
               className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800"
-              value={form.pendidikan}
+              value={form.status}
               onChange={handleChange}
               required
             >
-              <option value="">-- Pilih Pendidikan --</option>
-              <option value="SMA">SMA</option>
-              <option value="D3">D3</option>
-              <option value="S1">S1</option>
-              <option value="S2">S2</option>
-              <option value="S3">S3</option>
+              <option value="">-- Pilih Status --</option>
+              <option value="Dipinjam">Dipinjam</option>
+              <option value="Dikembalikan">Dikembalikan</option>
             </select>
           </div>
 
@@ -151,4 +187,4 @@ const CreateLoan = () => {
   );
 };
 
-export default CreateKaryawan;
+export default CreateLoan;
