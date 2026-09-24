@@ -1,6 +1,6 @@
 import { Sequelize } from "sequelize";
 
-const db = new Sequelize('karyawan',  'root','', {
+const db = new Sequelize('library_db',  'root','', {
     host: 'localhost',
     dialect: 'mysql'
 });

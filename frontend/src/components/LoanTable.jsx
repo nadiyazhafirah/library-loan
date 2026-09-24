@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 
-const KaryawanTable = ({ loading, karyawan, onDelete }) => {
+const LoanTable = ({ loading, karyawan, onDelete }) => {
   return (
     <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
       <div className="overflow-x-auto">

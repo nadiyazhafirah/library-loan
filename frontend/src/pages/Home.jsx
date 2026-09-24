@@ -1,45 +1,45 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import KaryawanTable from "../components/KaryawanTable.jsx";
-import { deleteKaryawan, getKaryawans } from "../service/KaryawanService.js";
+import LoanTable from "../components/LoanTable.jsx";
+import { deleteKaryawan, getKaryawans } from "../service/LoanService.js";
+import { deleteLoan, getLoans } from "../../../backend/controllers/LoanControllers.js";
 
-const HomePage = () => {
-  const [karyawan, setKaryawan] = useState([]);
+const Home = () => {
+  const [Loan, setLoan] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterPendidikan, setFilterPendidikan] = useState("Semua");
-  const [filterGender, setFilterGender] = useState("Semua");
+  const [filterStatus, setFilterStatus] = useState("Semua");
 
   useEffect(() => {
-    async function loadKaryawan() {
+    async function loadLoan() {
       try {
-        const data = await getKaryawans();
-        setKaryawan(data);
+        const data = await getLoans();
+        setLoan(data);
       } catch (err) {
-        setError("Gagal memuat data karyawan.");
+        setError("Gagal memuat data peminjaman.");
       } finally {
         setLoading(false);
       }
     }
-    loadKaryawan();
+    loadLoan();
   }, []);
 
   async function handleDelete(id) {
-    if (!window.confirm("Yakin ingin menghapus data karyawan ini?")) return;
+    if (!window.confirm("Yakin ingin menghapus data peminjaman ini?")) return;
     try {
       setError("");
-      await deleteKaryawan(id);
-      const remainingKaryawan = karyawan.filter((item) => item.id !== id);
-      setKaryawan(remainingKaryawan);
-      alert("Data karyawan berhasil dihapus!");
+      await deleteLoan(id);
+      const remainingLoan = Loan.filter((item) => item.id !== id);
+      setLoan(remainingLoan);
+      alert("Data peminjaman berhasil dihapus!");
     } catch (err) {
-      setError("Gagal menghapus data karyawan.");
+      setError("Gagal menghapus data peminjaman.");
     }
   }
 
-  const totalKaryawan = karyawan.length;
+  const totalLoan = Loan.length;
   const totalLakiLaki = karyawan.filter(
     (item) => (item.jeniskelamin || item.jenisKelamin)?.toLowerCase() === "laki-laki"
   ).length;
@@ -88,7 +88,7 @@ const HomePage = () => {
           <div className="flex items-center gap-2.5">
             <Link
               to="/karyawan/laporan"
-               className="px-5 py-2.5 text-xs font-bold text-white bg-violet-600 hover:bg-violet-700 rounded-2xl transition-all shadow-md shadow-violet-200 active:scale-95"
+               className="px-5 py-2.5 text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded-2xl transition-all shadow-md shadow-violet-200 active:scale-95"
             >
               📑 Unduh Laporan
             </Link>
@@ -186,4 +186,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default Home;

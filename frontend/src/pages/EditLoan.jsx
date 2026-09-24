@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { getKaryawanById, updateKaryawan } from "../service/KaryawanService.js";
+import { getLoanById, updateLoan } from "../service/LoanService.js";
 
-const EditKaryawan = () => {
-  const [karyawan, setKaryawan] = useState({
-    idkary: "",
-    namakary: "",
-    jeniskelamin: "",
-    jabatan: "",
-    pendidikan: "",
+const EditLoan = () => {
+  const [Loan, setLoan] = useState({
+    nama_peminjam: "",
+    judul_buku: "",
+    kategori: "",
+    tanggal_pinjam: "",
+    tanggal_kembali: "",
+    status: ""
   });
 
   const { id } = useParams();
@@ -19,21 +20,21 @@ const EditKaryawan = () => {
 
   function handleChange(e) {
     const { name, value } = e.target;
-    setKaryawan({ ...karyawan, [name]: value });
+    setKaryawan({ ...Loan, [name]: value });
   }
 
   useEffect(() => {
-    async function loadKaryawan() {
+    async function loadLoan() {
       try {
-        const data = await getKaryawanById(id);
-        setKaryawan(data);
+        const data = await getLoanById(id);
+        setLoan(data);
       } catch (err) {
-        setError("Gagal memuat data karyawan.");
+        setError("Gagal memuat data peminjaman.");
       } finally {
         setLoading(false);
       }
     }
-    loadKaryawan();
+    loadLoan();
   }, [id]);
 
   async function handleSubmit(e) {
@@ -41,11 +42,11 @@ const EditKaryawan = () => {
     try {
       setSaving(true);
       setError("");
-      await updateKaryawan(id, karyawan);
-      alert("Data karyawan berhasil diperbarui!");
+      await updateLoan(id, Loan);
+      alert("Data peminjaman berhasil diperbarui!");
       navigate("/");
     } catch (err) {
-      setError("Gagal memperbarui data karyawan.");
+      setError("Gagal memperbarui data peminjaman.");
     } finally {
       setSaving(false);
     }
@@ -55,7 +56,7 @@ const EditKaryawan = () => {
     <div className="min-h-screen bg-slate-50 py-10 px-4">
       <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-slate-200">
         <h1 className="text-2xl font-bold mb-6 text-slate-800">
-          Form Edit Karyawan
+          Form Edit Peminjaman
         </h1>
 
         {error && (
@@ -66,7 +67,7 @@ const EditKaryawan = () => {
 
         {loading ? (
           <div className="text-center py-8 text-slate-500 font-medium">
-            Memuat data karyawan...
+            Memuat data Peminjaman...
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -77,11 +78,11 @@ const EditKaryawan = () => {
               </label>
               <input
                 type="text"
-                name="idkary"
-                id="idkary"
-                placeholder="Contoh: K-001"
+                name="id"
+                id="id"
+                placeholder="Contoh: 001"
                 className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800"
-                value={karyawan.idkary}
+                value={Loan.id}
                 onChange={handleChange}
                 required
               />
@@ -89,16 +90,16 @@ const EditKaryawan = () => {
 
             {/* Nama Karyawan */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="namakary" className="text-sm font-medium text-slate-700">
-                Nama Karyawan
+              <label htmlFor="nama_peminjam" className="text-sm font-medium text-slate-700">
+                Nama Peminjam
               </label>
               <input
                 type="text"
-                name="namakary"
-                id="namakary"
+                name="nama_peminjam"
+                id="nama_peminjam"
                 placeholder="Nama Lengkap"
                 className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800"
-                value={karyawan.namakary}
+                value={Loan.nama_peminjam}
                 onChange={handleChange}
                 required
               />
@@ -106,42 +107,77 @@ const EditKaryawan = () => {
 
             {/* Jenis Kelamin */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="jeniskelamin" className="text-sm font-medium text-slate-700">
-                Jenis Kelamin
+              <label htmlFor="judul_buku" className="text-sm font-medium text-slate-700">
+                Judul Buku
               </label>
-              <select
-                name="jeniskelamin"
-                id="jeniskelamin"
+              <input
+                name="judul_buku"
+                id="judul_buku"
                 className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={karyawan.jeniskelamin}
+                value={Loan.judul_buku}
                 onChange={handleChange}
                 required
-              >
-                <option value="">-- Pilih Jenis Kelamin --</option>
-                <option value="Laki-laki">Laki-laki</option>
-                <option value="Perempuan">Perempuan</option>
-              </select>
+              />
             </div>
 
             {/* Pendidikan (Dropdown Select) */}
             <div className="flex flex-col gap-1">
-              <label htmlFor="pendidikan" className="text-sm font-medium text-slate-700">
-                Pendidikan
+              <label htmlFor="kategori" className="text-sm font-medium text-slate-700">
+                Kategori
+              </label>
+              <input
+                name="kategori"
+                id="kategori"
+                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
+                value={Loan.kategori}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor="tanggal_pinjam" className="text-sm font-medium text-slate-700">
+                Tanggal Pinjam
+              </label>
+              <input
+                name="tanggal_pinjam"
+                id="tanggal-pinjam"
+                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
+                value={Loan.tanggal-pinjam}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor="tanggal_kembali" className="text-sm font-medium text-slate-700">
+                Tanggal Kembali
+              </label>
+              <input
+                name="tanggal_kembali"
+                id="tanggal-kembali"
+                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
+                value={Loan.tanggal-tanggal_kembaliz}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label htmlFor="status" className="text-sm font-medium text-slate-700">
+                Status
               </label>
               <select
-                name="pendidikan"
-                id="pendidikan"
+                name="status"
+                id="status"
                 className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={karyawan.pendidikan}
+                value={Loan.status}
                 onChange={handleChange}
                 required
               >
-                <option value="">-- Pilih Pendidikan --</option>
-                <option value="SMA">SMA</option>
-                <option value="D3">D3</option>
-                <option value="S1">S1</option>
-                <option value="S2">S2</option>
-                <option value="S3">S3</option>
+                <option value="">-- Pilih Status --</option>
+                <option value="Dipinjam"> Dipinjam </option>
+                <option value="Dikembalikan"> Dikembalikan </option>
               </select>
             </div>
 
@@ -168,4 +204,4 @@ const EditKaryawan = () => {
   );
 };
 
-export default EditKaryawan;
+export default EditLoan;

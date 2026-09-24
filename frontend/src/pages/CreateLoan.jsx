@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { createKaryawan } from "../service/KaryawanService.js";
+import { createLoan } from "../service/LoanService.js";
 
-const CreateKaryawan = () => {
+const CreateLoan = () => {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    idkary: "",
-    namakary: "",
-    jeniskelamin: "",
-    jabatan: "",
-    pendidikan: "",
+    nama_peminjam: "",
+    judul_buku: "",
+    kategori: "",
+    tanggal_pinjam: "",
+    tanggal_kembali: "",
+    status: ""
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,15 +25,15 @@ const CreateKaryawan = () => {
     try {
       setLoading(true);
       setError("");
-      await createKaryawan(form);
-      alert("Karyawan berhasil ditambahkan");
+      await createLoan(form);
+      alert("Peminjaman berhasil ditambahkan");
       navigate("/");
     } catch (err) {
       // Menangkap pesan error khusus dari backend jika ID duplikat / terjadi eror lain
       if (err.response && err.response.data && err.response.data.msg) {
         setError(err.response.data.msg);
       } else {
-        setError("Terjadi kesalahan saat menambah data karyawan.");
+        setError("Terjadi kesalahan saat menambah data peminjaman.");
       }
     } finally {
       setLoading(false);
@@ -43,7 +44,7 @@ const CreateKaryawan = () => {
     <div className="min-h-screen bg-slate-50/50 py-10 px-4">
       <div className="max-w-2xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
         <h1 className="text-2xl font-bold mb-6 text-slate-800">
-          Form Tambah Karyawan
+          Form Tambah Peminjaman
         </h1>
 
         {error && (
@@ -55,16 +56,16 @@ const CreateKaryawan = () => {
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* ID Karyawan */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="idkary" className="text-sm font-semibold text-slate-700">
-              ID Karyawan
+            <label htmlFor="id" className="text-sm font-semibold text-slate-700">
+              ID Peminjaman
             </label>
             <input
               type="text"
-              name="idkary"
-              id="idkary"
-              placeholder="Contoh: K001"
+              name="id"
+              id="id"
+              placeholder="Contoh: 001"
               className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800 placeholder:text-slate-400"
-              value={form.idkary}
+              value={form.id}
               onChange={handleChange}
               required
             />
@@ -72,16 +73,16 @@ const CreateKaryawan = () => {
 
           {/* Nama Karyawan */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="namakary" className="text-sm font-semibold text-slate-700">
-              Nama Karyawan
+            <label htmlFor="nama_peminjam" className="text-sm font-semibold text-slate-700">
+              Nama Peminjam
             </label>
             <input
               type="text"
-              name="namakary"
-              id="namakary"
+              name="nama_peminjam"
+              id="nama_peminjam"
               placeholder="Nama Lengkap"
               className="border border-slate-200/80 bg-slate-50/50 px-4 py-2.5 text-sm rounded-2xl outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition-all text-slate-800 placeholder:text-slate-400"
-              value={form.namakary}
+              value={form.nama_peminjam}
               onChange={handleChange}
               required
             />

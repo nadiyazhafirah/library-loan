@@ -1,19 +1,15 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import LaporanKaryawan from "./pages/LaporanKaryawan";
-import DetailKaryawan from "./pages/DetailKaryawan";
-import CreateKaryawan from "./pages/CreateKaryawan";
-import EditKaryawan from "./pages/EditKaryawan";
+import Home from "./pages/Home.jsx";
+import CreateLoan from "./pages/CreateLoan.jsx";
+import EditLoan from "./pages/EditLoan.jsx";
 
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/karyawan/create" element={<CreateKaryawan />} />
-        <Route path="/karyawan/:id/edit" element={<EditKaryawan />} />
-        <Route path="/karyawan/laporan" element={<LaporanKaryawan />} />
-        <Route path="/karyawan/detail/:id" element={<DetailKaryawan />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/peminjaman/create" element={<CreateLoan />} />
+        <Route path="/peminjaman/:id/edit" element={<EditLoan />} />
       </Routes>
     </BrowserRouter>
   );

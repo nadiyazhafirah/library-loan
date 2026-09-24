@@ -1,11 +1,11 @@
 import express from "express";
 import cors from "cors";
-import KaryawanRoute from "./routes/KaryawanRoute.js"
+import LoanRoute from "./routes/LoanRoute.js"
 
 const app = express();
 
 //middleware
 app.use(cors());
 app.use(express.json()); // agar bisa menerima request dalam format json
-app.use(KaryawanRoute);
-app.listen(5000, () => console.log('Server up and Running'));
+app.use(LoanRoute);
+app.listen(3000, () => console.log('Server is running on port 3000'));
