@@ -1,205 +1,190 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { getLoanById, updateLoan } from "../service/LoanService.js";
 
 const EditLoan = () => {
-  const [Loan, setLoan] = useState({
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
     nama_peminjam: "",
     judul_buku: "",
     kategori: "",
     tanggal_pinjam: "",
     tanggal_kembali: "",
-    status: ""
+    status: "Dipinjam",
   });
 
-  const { id } = useParams();
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setKaryawan({ ...Loan, [name]: value });
-  }
+  const [validationError, setValidationError] = useState("");
 
   useEffect(() => {
-    async function loadLoan() {
+    const fetchLoanData = async () => {
       try {
         const data = await getLoanById(id);
-        setLoan(data);
-      } catch (err) {
-        setError("Gagal memuat data peminjaman.");
+        setFormData({
+          nama_peminjam: data.nama_peminjam || "",
+          judul_buku: data.judul_buku || "",
+          kategori: data.kategori || "",
+          tanggal_pinjam: data.tanggal_pinjam || "",
+          tanggal_kembali: data.tanggal_kembali || "",
+          status: data.status || "Dipinjam",
+        });
+      } catch (error) {
+        setValidationError("Gagal mengambil data peminjaman berdasarkan ID.");
       } finally {
         setLoading(false);
       }
-    }
-    loadLoan();
+    };
+
+    fetchLoanData();
   }, [id]);
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    try {
-      setSaving(true);
-      setError("");
-      await updateLoan(id, Loan);
-      alert("Data peminjaman berhasil diperbarui!");
-      navigate("/");
-    } catch (err) {
-      setError("Gagal memperbarui data peminjaman.");
-    } finally {
-      setSaving(false);
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const validateForm = () => {
+    const { nama_peminjam, judul_buku, kategori, tanggal_pinjam, tanggal_kembali } = formData;
+
+    if (!nama_peminjam || !judul_buku || !kategori || !tanggal_pinjam || !tanggal_kembali) {
+      return "Semua field input wajib diisi!";
     }
+    if (nama_peminjam.length < 3) {
+      return "Nama peminjam minimal 3 karakter!";
+    }
+    if (judul_buku.length < 3) {
+      return "Judul buku minimal 3 karakter!";
+    }
+    if (new Date(tanggal_kembali) < new Date(tanggal_pinjam)) {
+      return "Tanggal kembali tidak boleh lebih awal dari tanggal pinjam!";
+    }
+    return null;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errorMsg = validateForm();
+    if (errorMsg) {
+      setValidationError(errorMsg);
+      return;
+    }
+
+    try {
+      await updateLoan(id, formData);
+      navigate("/");
+    } catch (error) {
+      setValidationError("Gagal memperbarui data peminjaman.");
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="text-center py-12 bg-white rounded-lg shadow">
+        <p className="text-gray-500 font-medium">Memuat data peminjaman...</p>
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 px-4">
-      <div className="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-slate-200">
-        <h1 className="text-2xl font-bold mb-6 text-slate-800">
-          Form Edit Peminjaman
-        </h1>
+    <div className="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4 text-gray-800">Edit Peminjaman</h2>
 
-        {error && (
-          <div className="bg-red-50 text-red-600 border border-red-200 rounded-lg p-3 text-sm mb-5">
-            {error}
+      {validationError && (
+        <div className="mb-4 p-3 bg-red-100 text-red-700 text-sm rounded border border-red-300">
+          {validationError}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Nama Peminjam</label>
+          <input
+            type="text"
+            name="nama_peminjam"
+            value={formData.nama_peminjam}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Judul Buku</label>
+          <input
+            type="text"
+            name="judul_buku"
+            value={formData.judul_buku}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Kategori</label>
+          <input
+            type="text"
+            name="kategori"
+            value={formData.kategori}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Tanggal Pinjam</label>
+            <input
+              type="date"
+              name="tanggal_pinjam"
+              value={formData.tanggal_pinjam}
+              onChange={handleChange}
+              className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            />
           </div>
-        )}
-
-        {loading ? (
-          <div className="text-center py-8 text-slate-500 font-medium">
-            Memuat data Peminjaman...
+          <div>
+            <label className="block text-sm font-medium text-gray-700">Tanggal Kembali</label>
+            <input
+              type="date"
+              name="tanggal_kembali"
+              value={formData.tanggal_kembali}
+              onChange={handleChange}
+              className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            />
           </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* ID Karyawan */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="idkary" className="text-sm font-medium text-slate-700">
-                ID Karyawan
-              </label>
-              <input
-                type="text"
-                name="id"
-                id="id"
-                placeholder="Contoh: 001"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800"
-                value={Loan.id}
-                onChange={handleChange}
-                required
-              />
-            </div>
+        </div>
 
-            {/* Nama Karyawan */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="nama_peminjam" className="text-sm font-medium text-slate-700">
-                Nama Peminjam
-              </label>
-              <input
-                type="text"
-                name="nama_peminjam"
-                id="nama_peminjam"
-                placeholder="Nama Lengkap"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800"
-                value={Loan.nama_peminjam}
-                onChange={handleChange}
-                required
-              />
-            </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700">Status</label>
+          <select
+            name="status"
+            value={formData.status}
+            onChange={handleChange}
+            className="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            <option value="Dipinjam">Dipinjam</option>
+            <option value="Dikembalikan">Dikembalikan</option>
+          </select>
+        </div>
 
-            {/* Jenis Kelamin */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="judul_buku" className="text-sm font-medium text-slate-700">
-                Judul Buku
-              </label>
-              <input
-                name="judul_buku"
-                id="judul_buku"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={Loan.judul_buku}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            {/* Pendidikan (Dropdown Select) */}
-            <div className="flex flex-col gap-1">
-              <label htmlFor="kategori" className="text-sm font-medium text-slate-700">
-                Kategori
-              </label>
-              <input
-                name="kategori"
-                id="kategori"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={Loan.kategori}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="tanggal_pinjam" className="text-sm font-medium text-slate-700">
-                Tanggal Pinjam
-              </label>
-              <input
-                name="tanggal_pinjam"
-                id="tanggal-pinjam"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={Loan.tanggal-pinjam}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="tanggal_kembali" className="text-sm font-medium text-slate-700">
-                Tanggal Kembali
-              </label>
-              <input
-                name="tanggal_kembali"
-                id="tanggal-kembali"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={Loan.tanggal-tanggal_kembaliz}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="status" className="text-sm font-medium text-slate-700">
-                Status
-              </label>
-              <select
-                name="status"
-                id="status"
-                className="border border-slate-300 px-3.5 py-2 text-sm rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-violet-500 transition-all text-slate-800 bg-white"
-                value={Loan.status}
-                onChange={handleChange}
-                required
-              >
-                <option value="">-- Pilih Status --</option>
-                <option value="Dipinjam"> Dipinjam </option>
-                <option value="Dikembalikan"> Dikembalikan </option>
-              </select>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex gap-2 justify-end pt-4">
-              <Link
-                to="/"
-                className="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
-              >
-                Batal
-              </Link>
-              <button
-                type="submit"
-                className="px-4 py-2 text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors disabled:opacity-50"
-                disabled={saving}
-              >
-                {saving ? "Menyimpan..." : "Update"}
-              </button>
-            </div>
-          </form>
-        )}
-      </div>
+        <div className="flex justify-end gap-2 pt-4">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="px-4 py-2 text-sm bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
+          >
+            Update Data
+          </button>
+        </div>
+      </form>
     </div>
   );
 };

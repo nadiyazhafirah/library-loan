@@ -7,8 +7,8 @@ const Loan = db.define('peminjaman',{
     nama_peminjam: DataTypes.STRING,
     judul_buku: DataTypes.STRING,
     kategori: DataTypes.STRING,
-    tanggal_pinjam: DataTypes.DATE,
-    tanggal_kembali: DataTypes.DATE,
+    tanggal_pinjam: DataTypes.DATEONLY,
+    tanggal_kembali: DataTypes.DATEONLY,
     status: DataTypes.STRING,
   },
   {
