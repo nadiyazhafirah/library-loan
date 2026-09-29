@@ -5,7 +5,7 @@ const LoanTable = ({ loans, onDelete }) => {
   return (
     <div className="overflow-x-auto shadow-md sm:rounded-lg">
       <table className="w-full text-sm text-left text-gray-700 bg-white">
-        <thead className="text-xs text-white uppercase bg-blue-600">
+        <thead className="text-xs text-white uppercase bg-blue-950">
           <tr>
             <th scope="col" className="px-6 py-3">No</th>
             <th scope="col" className="px-6 py-3">ID Peminjam</th> {/* Header Kolom Baru */}

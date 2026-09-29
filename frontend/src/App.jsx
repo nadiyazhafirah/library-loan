@@ -9,7 +9,7 @@ function App() {
     <BrowserRouter>
       <div className="min-h-screen bg-gray-100 flex flex-col">
         {/* Header / Navbar */}
-        <header className="bg-blue-600 text-white shadow-md">
+        <header className="bg-blue-950 text-white shadow-md">
           <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <Link to="/" className="text-xl font-bold tracking-wide hover:opacity-90">
               📚 Library Loan Management System
